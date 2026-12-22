@@ -1,0 +1,63 @@
+﻿semantic_models:
+  - name: orders
+    defaults:
+      agg_time_dimension: purchased_at
+    model: ref('fct_orders')
+    entities:
+      - name: order_id
+        type: primary
+      - name: customer_unique_id
+        type: foreign
+      - name: primary_seller_id
+        type: foreign
+    dimensions:
+      - name: purchased_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: order_status
+        type: categorical
+      - name: customer_state
+        type: categorical
+    measures:
+      - name: total_gmv
+        agg: sum
+        expr: gmv
+      - name: order_count
+        agg: count
+        expr: order_id
+      - name: late_order_count
+        agg: sum
+        expr: is_late_delivery
+
+metrics:
+  - name: gmv
+    description: "平台商品交易总额（GMV）"
+    type: simple
+    label: "GMV"
+    type_params:
+      measure: total_gmv
+
+  - name: order_count
+    description: "总订单数"
+    type: simple
+    label: "Order Count"
+    type_params:
+      measure: order_count
+
+  - name: late_order_count
+    description: "迟到订单数"
+    type: simple
+    label: "Late Order Count"
+    type_params:
+      measure: late_order_count
+
+  - name: late_delivery_rate
+    description: "订单送货迟到率"
+    type: derived
+    label: "Late Delivery Rate"
+    type_params:
+      expr: late_order_count / order_count
+      metrics:
+        - name: late_order_count
+        - name: order_count

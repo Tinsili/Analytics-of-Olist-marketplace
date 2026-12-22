@@ -1,0 +1,54 @@
+﻿version: 2
+
+models:
+  - name: fct_orders
+    description: "订单事实宽表，聚合商品 GMV、运费、支付总额与评价均分"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: order_status
+        tests:
+          - not_null
+      - name: is_late_delivery
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+  - name: fct_payments
+    description: "支付流水事实表"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: payment_type
+        tests:
+          - not_null
+
+  - name: dim_sellers
+    description: "卖家维度与健康度汇总表"
+    columns:
+      - name: seller_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: "独立客户维度汇总表（基于 customer_unique_id）"
+    columns:
+      - name: customer_unique_id
+        tests:
+          - unique
+          - not_null
+
+  - name: metricflow_time_spine
+    description: "MetricFlow 语义层所需的日期时间轴维表"
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
