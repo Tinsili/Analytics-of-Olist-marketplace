@@ -23,3 +23,22 @@ Project/
 ├── exp_c_causal_inference.py    # OLS & 1:1 Propensity Score Matching (late delivery impact)
 ├── Executive_Memo.md            # One-page business summary & recommendations
 └── README.md
+```
+
+## 📊 Interactive BI Dashboard (Tableau Public)
+
+🔗 **[Explore the Live Interactive Dashboard on Tableau Public](你的Tableau_Share_Link)**
+
+This 3-page dashboard tracks marketplace KPIs, identifies at-risk high-GMV sellers, and breaks down delivery delay stages driving review score drops.
+
+### 1. Executive Overview
+Top-level KPIs (99,092 orders, 13.54M GMV, 8.1% late rate, 4.089 avg review score), monthly trends, and state-level late rate heatmap across Brazil.
+[![Executive Overview](docs/images/tableau_executive_overview.png)](你的Tableau_Share_Link)
+
+### 2. Seller Health
+Seller tier distribution, GMV vs. smoothed late rate risk matrix, and a filtered watchlist of 201 `At-Risk High GMV` sellers.
+[![Seller Health](docs/images/tableau_seller_health.png)](你的Tableau_Share_Link)
+
+### 3. Delivery Delay Breakdown
+Stage-by-stage duration comparison (`On-Time` vs. `Late` orders across approval, seller handling, and carrier transit) alongside the impact on average review scores (4.300 vs. 2.570).
+[![Delivery Delay Breakdown](docs/images/tableau_delivery_delay.png)](你的Tableau_Share_Link)
